@@ -20,7 +20,7 @@ when days_from is supplied."><meta property="og:image" content="https://raw.gith
 
     <a class="navbar-brand me-2" href="../index.html">oddsapiR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,22 +159,18 @@ lines. Part of the <a href="https://sportsdataverse.org/" class="external-link">
 <span class="r-in"><span>   <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">toa_sports_scores</span><span class="op">(</span>sport_key <span class="op">=</span> <span class="st">'basketball_nba'</span>,</span></span>
 <span class="r-in"><span>                         days_from <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>                         date_format <span class="op">=</span> <span class="st">'iso'</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── Sports scores data from the-odds-api.com ────────── <span style="font-style: italic;">oddsapiR 1.0.1</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-25 07:23:05 UTC</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Odds API quota: <span style="color: #00BB00;">4852815</span> used, <span style="color: #00BB00;">147185</span> remaining (last call cost <span style="color: #00BB00;">1</span>)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 9</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── Sports scores data from the-odds-api.com ────────── <span style="font-style: italic;">oddsapiR 1.1.0</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-30 02:08:40 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Odds API quota: <span style="color: #00BB00;">4971546</span> used, <span style="color: #00BB00;">28454</span> remaining (last call cost <span style="color: #00BB00;">1</span>)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 9</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   id             sport_key sport_title commence_time completed home_team</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 4f6d199bb67cf… basketba… NBA         2026-11-25T2… FALSE     Philadel…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 87ce247fb8368… basketba… NBA         2026-11-26T0… FALSE     Charlott…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> f08629281f151… basketba… NBA         2026-11-26T0… FALSE     New York…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 07421d1675d6b… basketba… NBA         2026-11-26T0… FALSE     Oklahoma…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 9e203cbbc6d37… basketba… NBA         2026-11-26T0… FALSE     Milwauke…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> 698d6d78acf30… basketba… NBA         2026-11-26T0… FALSE     Memphis …</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> 60fd73164f7b0… basketba… NBA         2026-11-26T0… FALSE     Houston …</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span> e6df92326adb4… basketba… NBA         2026-11-26T0… FALSE     Golden S…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">9</span> 9aa9f22070953… basketba… NBA         2026-11-26T0… FALSE     Portland…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3 more variables: away_team &lt;chr&gt;, scores &lt;lgl&gt;, last_update &lt;lgl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 077041bb6b66e… basketba… NBA         2026-11-30T0… FALSE     Golden S…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 99e180a053ac5… basketba… NBA         2026-11-30T0… FALSE     Sacramen…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 9a5909940102f… basketba… NBA         2026-12-05T0… FALSE     Atlanta …</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> efc7c7c4a8de1… basketba… NBA         2026-12-05T0… FALSE     Dallas M…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 660e53501179a… basketba… NBA         2026-12-06T0… FALSE     Detroit …</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3 more variables: away_team &lt;chr&gt;, scores &lt;list&gt;, last_update &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

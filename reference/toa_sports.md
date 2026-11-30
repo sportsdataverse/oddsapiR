@@ -56,9 +56,9 @@ Other The Odds API: Sports & Events:
 ``` r
 # \donttest{
   try(toa_sports(all_sports = TRUE))
-#> ── Sports coverage data from the-odds-api.com ──────── oddsapiR 1.0.1 ──
-#> ℹ Data updated: 2026-11-25 07:23:02 UTC
-#> ℹ Odds API quota: 4852801 used, 147199 remaining (last call cost 0)
+#> ── Sports coverage data from the-odds-api.com ──────── oddsapiR 1.1.0 ──
+#> ℹ Data updated: 2026-11-30 02:08:39 UTC
+#> ℹ Odds API quota: 4971532 used, 28468 remaining (last call cost 0)
 #> # A tibble: 187 × 6
 #>    key                      group title description active has_outrights
 #>    <chr>                    <chr> <chr> <chr>       <lgl>  <lgl>        
@@ -71,7 +71,7 @@ Other The Odds API: Sports & Events:
 #>  7 americanfootball_nfl_su… Amer… NFL … Super Bowl… TRUE   TRUE         
 #>  8 americanfootball_ufl     Amer… UFL   United Foo… FALSE  FALSE        
 #>  9 aussierules_afl          Auss… AFL   Aussie Foo… TRUE   FALSE        
-#> 10 aussierules_aflw         Auss… AFL … Aussie Foo… TRUE   FALSE        
+#> 10 aussierules_aflw         Auss… AFL … Aussie Foo… FALSE  FALSE        
 #> # ℹ 177 more rows
 # }
 ```

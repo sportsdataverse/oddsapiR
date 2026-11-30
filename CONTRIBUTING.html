@@ -10,7 +10,7 @@
 
     <a class="navbar-brand me-2" href="index.html">oddsapiR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -140,7 +140,7 @@
 </ol></div>
 <div class="section level2">
 <h2 id="the-odds-api-key">The Odds API key<a class="anchor" aria-label="anchor" href="#the-odds-api-key"></a></h2>
-<p>Most functions hit the live API, so you need a (free) key from <a href="https://the-odds-api.com" class="external-link uri">https://the-odds-api.com</a>. Store it as the <code>ODDS_API_KEY</code> environment variable:</p>
+<p>Most functions hit the live API, so you need a (free) key from <a href="https://the-odds-api.com" class="external-link uri">https://the-odds-api.com</a> to call them. The test suite runs offline against recorded fixtures; only the live tests need a key. Store it as the <code>ODDS_API_KEY</code> environment variable:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/edit.html" class="external-link">edit_r_environ</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co"># add the line:  ODDS_API_KEY=your-key-here</span></span>
@@ -153,7 +153,7 @@
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">load_all</span><span class="op">(</span><span class="op">)</span>      <span class="co"># load the package</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span>      <span class="co"># regenerate man/ + NAMESPACE after changing roxygen</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span>          <span class="co"># run the test suite (needs ODDS_API_KEY)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span>          <span class="co"># run the test suite (live tests need ODDS_API_KEY)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">build_readme</span><span class="op">(</span><span class="op">)</span>  <span class="co"># re-render README.md from README.Rmd</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span>         <span class="co"># full R CMD check before opening a PR</span></span></code></pre></div>
 </div>

@@ -10,7 +10,7 @@ wrapper is prefixed `toa_` and returns an `oddsapiR_data` tibble.
 When this guide differs from current repository docs, treat
 `CONTRIBUTING.md` and the current test implementations as authoritative.
 
-- **Version**: 1.0.0 (dev)
+- **Version**: 1.1.0
 - **R Requirement**: \>= 4.0.0
 - **License**: MIT
 - **Branch**: `main` is the default branch and release branch.
@@ -23,7 +23,7 @@ When this guide differs from current repository docs, treat
 # Regenerate roxygen documentation + NAMESPACE
 devtools::document()
 
-# Run all tests (live; needs ODDS_API_KEY set)
+# Run all tests (offline fixtures; live tests also need ODDS_API_KEY set)
 devtools::test()
 
 # Run a specific test file

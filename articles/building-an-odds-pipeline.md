@@ -96,7 +96,7 @@ provides the same mapping without a network call:
 ``` r
 
 head(oddsapiR::toa_sports_keys, 10)
-#> ── Sports coverage data from the-odds-api.com ──────── oddsapiR 1.0.1 ──
+#> ── Sports coverage data from the-odds-api.com ──────── oddsapiR 1.1.0 ──
 #> ℹ Data updated: 2022-06-17 05:54:44 UTC
 #> # A tibble: 10 × 5
 #>    key                             group title description has_outrights

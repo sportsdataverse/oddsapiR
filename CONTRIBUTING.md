@@ -56,8 +56,9 @@ Conduct](https://oddsapiR.sportsdataverse.org/CODE_OF_CONDUCT.md).
 ## The Odds API key
 
 Most functions hit the live API, so you need a (free) key from
-<https://the-odds-api.com>. Store it as the `ODDS_API_KEY` environment
-variable:
+<https://the-odds-api.com> to call them. The test suite runs offline
+against recorded fixtures; only the live tests need a key. Store it as
+the `ODDS_API_KEY` environment variable:
 
 ``` r
 
@@ -83,7 +84,7 @@ same numbers print with every returned tibble.
 
 devtools::load_all()      # load the package
 devtools::document()      # regenerate man/ + NAMESPACE after changing roxygen
-devtools::test()          # run the test suite (needs ODDS_API_KEY)
+devtools::test()          # run the test suite (live tests need ODDS_API_KEY)
 devtools::build_readme()  # re-render README.md from README.Rmd
 devtools::check()         # full R CMD check before opening a PR
 ```

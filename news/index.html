@@ -10,7 +10,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">oddsapiR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,9 +93,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="oddsapir-development-version">oddsapiR (development version)<a class="anchor" aria-label="anchor" href="#oddsapir-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.1.0" id="oddsapir-110">oddsapiR 1.1.0<a class="anchor" aria-label="anchor" href="#oddsapir-110"></a></h2>
 <div class="section level4">
-<h4 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h4>
+<h4 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h4>
 <ul><li>An HTTP error from The Odds API is now reported instead of returned as data. The request layer turned off httr2’s status errors, so a 401 (invalid key), 422 (invalid parameter) or 429 (usage quota reached) error body was parsed like a result, and most wrappers returned it as a one-row data frame; only the single-event odds wrappers checked for it. Every request now raises an error of class <code>oddsapiR_http_error</code>, carrying <code>status</code> and <code>url</code>, on any non-2xx answer, and the function reports it (for example <code>HTTP 429 Too Many Requests from https://api.the-odds-api.com/v4/sports/basketball_nba/odds: Usage quota has been reached</code>) and returns an empty data frame. The URL is shown without its query string, so the API key never appears in a message.</li>
 <li>
 <code><a href="../reference/toa_event_odds.html">toa_event_odds()</a></code> and <code><a href="../reference/toa_event_odds_history.html">toa_event_odds_history()</a></code> no longer print the API key when The Odds API answers with status 200 but an error body whose message repeats the key. That message is now scrubbed the same way as a non-2xx error’s: both checks share one helper, which replaces the key, and also its URL-encoded copy, with <code>&lt;apiKey&gt;</code>.</li>
@@ -108,11 +108,13 @@
 <code>inst/CITATION</code> is now included in the package: an <code>^inst*</code> pattern in <code>.Rbuildignore</code>, which matches every path starting with <code>ins</code>, dropped it from the built tarball, so <code>citation("oddsapiR")</code> fell back to the auto-generated entry.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="dependencies-development-version">Dependencies<a class="anchor" aria-label="anchor" href="#dependencies-development-version"></a></h4>
+<h4 id="dependencies-1-1-0">Dependencies<a class="anchor" aria-label="anchor" href="#dependencies-1-1-0"></a></h4>
 <ul><li>rvest is no longer imported; nothing in the package used it.</li>
+<li>utils is now listed in Imports.</li>
+<li>withr is added to Suggests; only the tests use it.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="tests-development-version">Tests<a class="anchor" aria-label="anchor" href="#tests-development-version"></a></h4>
+<h4 id="tests-1-1-0">Tests<a class="anchor" aria-label="anchor" href="#tests-1-1-0"></a></h4>
 <ul><li>Every wrapper now has an offline test that replays a recorded Odds API response (<code>tests/testthat/fixtures/http/</code>, recorded by <code>data-raw/http_fixtures/record_fixtures.R</code>), so the suite covers the parsers without an <code>ODDS_API_KEY</code> or network access. The API key is replaced by <code>REDACTED</code> in every recorded URL. New tests also cover each wrapper’s error and warning paths and the internal helpers; local coverage without a key is 100%.</li>
 </ul></div>
 </div>

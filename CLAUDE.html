@@ -10,7 +10,7 @@
 
     <a class="navbar-brand me-2" href="index.html">oddsapiR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,7 +99,7 @@
 <p><code>oddsapiR</code> is an R client for <a href="https://the-odds-api.com" class="external-link">The Odds API v4</a>, providing clean, tidy sports betting odds, scores, events, and historical odds snapshots. Every exported wrapper is prefixed <code>toa_</code> and returns an <code>oddsapiR_data</code> tibble.</p>
 <p>When this guide differs from current repository docs, treat <code>CONTRIBUTING.md</code> and the current test implementations as authoritative.</p>
 <ul><li>
-<strong>Version</strong>: 1.0.0 (dev)</li>
+<strong>Version</strong>: 1.1.0</li>
 <li>
 <strong>R Requirement</strong>: &gt;= 4.0.0</li>
 <li>
@@ -115,7 +115,7 @@
 <code class="sourceCode R"><span><span class="co"># Regenerate roxygen documentation + NAMESPACE</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Run all tests (live; needs ODDS_API_KEY set)</span></span>
+<span><span class="co"># Run all tests (offline fixtures; live tests also need ODDS_API_KEY set)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Run a specific test file</span></span>
