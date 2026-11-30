@@ -9,7 +9,7 @@ removed.
   raises an error of class `oddsapiR_http_error` on any non-2xx answer; the
   wrapper reports it and returns an empty data frame.
 * The API key is now scrubbed from every error message and from re-raised
-  warnings, not only from the two status checks.
+  warnings. In 1.0.1, a network or parse error message could print it.
 * A warning during parsing no longer cuts a result short to an empty data
   frame. Warnings are now R warnings of class `oddsapiR_warning`, not
   messages, so `suppressMessages()` no longer hides them. This is a behavior
