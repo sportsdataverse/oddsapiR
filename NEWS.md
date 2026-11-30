@@ -1,4 +1,4 @@
-# oddsapiR (development version)
+# oddsapiR 1.1.0
 
 ### Bug fixes
 
@@ -46,6 +46,8 @@
 ### Dependencies
 
 * rvest is no longer imported; nothing in the package used it.
+* utils is now listed in Imports.
+* withr is added to Suggests; only the tests use it.
 
 ### Tests
 
