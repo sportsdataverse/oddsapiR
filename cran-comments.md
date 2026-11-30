@@ -26,22 +26,28 @@ removed.
 * GitHub Actions R-CMD-check (`--as-cran`) on commit cc181f5, the last commit
   before the version bump: run 46070871833, 4 jobs: macOS (release), Windows
   (release), Ubuntu (release), Ubuntu (devel). Run 45567403497, 2 jobs:
-  macOS (release), Ubuntu (release).
-* R-hub: the latest run is 32705175437 on commit 2b4199b (2026-08-24; Linux,
-  macOS and Windows, R-devel; all passed). It is 30 commits behind cc181f5
-  and predates every R code change in this release, so it does not cover
-  1.1.0.
+  macOS (release), Ubuntu (release). On 7bcd42d (below): push run
+  46337699882, macOS (release) and Ubuntu (release), `Status: OK`, tests
+  `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 437 ]`.
+* R-hub v2 run 46428531878 (2026-11-30) on commit 7bcd42d, the version bump
+  (it changes DESCRIPTION, NEWS.md and build-ignored files after cc181f5)
+  and the head that differs from the submitted commit only in this file:
+  Linux, macOS and Windows, R-devel, all `Status: OK`. Tests on each:
+  `[ FAIL 0 | WARN 0 | SKIP 26 | PASS 382 ]`; R-hub does not set
+  `NOT_CRAN`, so the 26 tests that call `skip_on_cran()` are skipped there,
+  as on CRAN.
 
 Both GitHub Actions and R-hub set `ODDS_API_KEY` from a repository secret, so
 these runs check the package with an API key. The CRAN condition that broke
 1.0.0 (no key, `--run-donttest`) is not covered by them. Before submission, a
-local `R CMD check --as-cran --run-donttest` (R 4.6.0) with no API key and an
-R-hub run will be done on the final commit and recorded here.
+local `R CMD check --as-cran --run-donttest` (R 4.6.0) with no API key will be
+done on the final commit and recorded here.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes on all 4 GitHub Actions jobs of run
-46070871833 (`Status: OK`; tests `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 437 ]`).
+46070871833 (`Status: OK`; tests `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 437 ]`)
+and on all 3 R-hub jobs of run 46428531878.
 
 ## Reverse dependencies
 
