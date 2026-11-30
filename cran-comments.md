@@ -27,17 +27,15 @@ removed.
   (release), Ubuntu (release), Ubuntu (devel). Run 45567403497, 2 jobs:
   macOS (release), Ubuntu (release).
 * R-hub: the latest run is 32705175437 on commit 2b4199b (2026-08-24; Linux,
-  macOS and Windows, R-devel; all passed). It trails head by 30 commits,
-  including every R code change in this release, so it does not cover 1.1.0.
-* win-builder was not used (unreachable since 2026-11-24).
-
-A local `R CMD check --as-cran` (R 4.6.0) and an R-hub run will be re-run on
-the final commit at submission.
+  macOS and Windows, R-devel; all passed). It is 30 commits behind cc181f5
+  and predates every R code change in this release, so it does not cover
+  1.1.0.
 
 Both GitHub Actions and R-hub set `ODDS_API_KEY` from a repository secret, so
 these runs check the package with an API key. The CRAN condition that broke
-1.0.0 (no key, `--run-donttest`) is not covered by them. It must be checked
-once, on the final commit, before submission.
+1.0.0 (no key, `--run-donttest`) is not covered by them. Before submission, a
+local `R CMD check --as-cran --run-donttest` (R 4.6.0) with no API key and an
+R-hub run will be done on the final commit and recorded here.
 
 ## R CMD check results
 
