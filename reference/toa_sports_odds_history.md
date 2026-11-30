@@ -138,8 +138,8 @@ Other The Odds API: Historical:
                                odds_format = 'decimal',
                                date_format = 'iso'))
 #> ── Historical Sports Odds data from the-odds-api.com ───────────────────
-#> ℹ Data updated: 2026-11-30 02:08:40 UTC
-#> ℹ Odds API quota: 4971544 used, 28456 remaining (last call cost 10)
+#> ℹ Data updated: 2026-11-30 14:31:24 UTC
+#> ℹ Odds API quota: 4972900 used, 27100 remaining (last call cost 10)
 #> # A tibble: 222 × 17
 #>    timestamp           previous_timestamp next_timestamp id    sport_key
 #>    <chr>               <chr>              <chr>          <chr> <chr>    
