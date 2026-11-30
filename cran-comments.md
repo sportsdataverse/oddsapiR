@@ -17,8 +17,9 @@ removed.
 * `inst/CITATION` is now included in the built package (a `.Rbuildignore`
   pattern dropped it before).
 * rvest is no longer imported. utils is added to Imports and withr to Suggests.
-* The tests now replay recorded API responses, so the suite runs without an
-  API key or network access.
+* New tests replay recorded API responses, so they run without an API key or
+  network access. The live-API tests run only when a key is set. Both kinds
+  are skipped on CRAN.
 
 ## Test environments
 
