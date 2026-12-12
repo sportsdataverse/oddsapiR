@@ -41,7 +41,7 @@ Both GitHub Actions and R-hub set `ODDS_API_KEY` from a repository secret, so
 these runs check the package with an API key. The CRAN condition that broke
 1.0.0 (no key, `--run-donttest`) is covered by a local check:
 
-* Local Windows 10 x64, R 4.6.0 (ucrt), on 613bdba (2026-12-11), which
+* Local Windows 10 x64, R 4.6.0 (ucrt), on 613bdba, checked 2026-12-11, which
   differs from the submitted commit only in this file: `R CMD check
   --as-cran --timings --run-donttest` on the tarball built from a clean
   `git archive` export, with no `ODDS_API_KEY`, an empty user `.Renviron`,
