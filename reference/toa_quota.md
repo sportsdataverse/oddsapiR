@@ -50,9 +50,9 @@ Other The Odds API: Account & Usage:
 # \donttest{
   try(toa_sports())
 #> ── Sports coverage data from the-odds-api.com ──────── oddsapiR 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 14:31:22 UTC
-#> ℹ Odds API quota: 4972888 used, 27112 remaining (last call cost 0)
-#> # A tibble: 187 × 6
+#> ℹ Data updated: 2026-12-12 04:12:31 UTC
+#> ℹ Odds API quota: 3836633 used, 1163367 remaining (last call cost 0)
+#> # A tibble: 188 × 6
 #>    key                      group title description active has_outrights
 #>    <chr>                    <chr> <chr> <chr>       <lgl>  <lgl>        
 #>  1 americanfootball_cfl     Amer… CFL   Canadian F… FALSE  FALSE        
@@ -65,11 +65,11 @@ Other The Odds API: Account & Usage:
 #>  8 americanfootball_ufl     Amer… UFL   United Foo… FALSE  FALSE        
 #>  9 aussierules_afl          Auss… AFL   Aussie Foo… TRUE   FALSE        
 #> 10 aussierules_aflw         Auss… AFL … Aussie Foo… FALSE  FALSE        
-#> # ℹ 177 more rows
+#> # ℹ 178 more rows
   try(toa_quota())
 #> # A tibble: 1 × 3
 #>   requests_remaining requests_used requests_last
 #>                <int>         <int>         <int>
-#> 1              27112       4972888             0
+#> 1            1163367       3836633             0
 # }
 ```
