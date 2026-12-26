@@ -450,13 +450,14 @@ For cron-based scheduling (e.g. via `cronR` on Linux/macOS or Task Scheduler on 
 
 ## 7. Visualize — best lines table and line-movement chart
 
-The team logos and colors below come from [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`), another SportsDataverse package. It reads the full team names The Odds API returns, so nothing needs matching by hand.
+The team logos and colors below come from [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`), another SportsDataverse package. It reads full team names, so nothing needs matching by hand. The one NBA name it does not take is "Los Angeles Clippers" (it knows them as "LA Clippers"), so the table code renames that for the logo columns if it comes up.
 
 ### Best-lines summary table with `gt`
 
 ```{r gt_best_lines}
 best_lines_table <- best_h2h %>%
-  mutate(home_logo = home_team, side_logo = outcomes_name) %>%
+  mutate(across(c(home_logo = home_team, side_logo = outcomes_name),
+                \(x) sub("^Los Angeles Clippers$", "LA Clippers", x))) %>%
   select(
     home_logo,
     Game      = home_team,
