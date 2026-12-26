@@ -48,11 +48,11 @@ Other The Odds API: Account & Usage:
 # \donttest{
   try(toa_requests())
 #> ── API Key Usage data from the-odds-api.com ────────── oddsapiR 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:12:32 UTC
-#> ℹ Odds API quota: 3836633 used, 1163367 remaining (last call cost 0)
+#> ℹ Data updated: 2026-12-26 22:59:39 UTC
+#> ℹ Odds API quota: 4615487 used, 384513 remaining (last call cost 0)
 #> # A tibble: 1 × 2
 #>   requests_remaining requests_used
 #>                <int>         <int>
-#> 1            1163367       3836633
+#> 1             384513       4615487
 # }
 ```

@@ -50,8 +50,8 @@ Other The Odds API: Account & Usage:
 # \donttest{
   try(toa_sports())
 #> ── Sports coverage data from the-odds-api.com ──────── oddsapiR 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:12:31 UTC
-#> ℹ Odds API quota: 3836633 used, 1163367 remaining (last call cost 0)
+#> ℹ Data updated: 2026-12-26 22:59:39 UTC
+#> ℹ Odds API quota: 4615487 used, 384513 remaining (last call cost 0)
 #> # A tibble: 188 × 6
 #>    key                      group title description active has_outrights
 #>    <chr>                    <chr> <chr> <chr>       <lgl>  <lgl>        
@@ -70,6 +70,6 @@ Other The Odds API: Account & Usage:
 #> # A tibble: 1 × 3
 #>   requests_remaining requests_used requests_last
 #>                <int>         <int>         <int>
-#> 1            1163367       3836633             0
+#> 1             384513       4615487             0
 # }
 ```

@@ -23,11 +23,11 @@ if (!requireNamespace('pak', quietly = TRUE)){
   install.packages('pak')
 }
 pak::pak("sportsdataverse/oddsapiR", dependencies = TRUE, update = TRUE)
-pak::pak("jthomasmock/gtExtras", dependencies = TRUE, update = TRUE)
-pak::pak(c("dplyr", "knitr", "gt"))
+install.packages(c("dplyr", "knitr", "gt", "sdvplotR"))
 library(dplyr)
 library(knitr)
 library(gt)
+library(sdvplotR)
 ```
 
 ## **Odds API Keys**
@@ -186,9 +186,8 @@ included in the package:
 
 oddsapiR::toa_sports_keys %>%
   gt() %>%
-  gtExtras::gt_theme_538(table.width = px(650))
-#> Table has no assigned ID, using random ID 'mwlefoodfi' to apply `gt::opt_css()`
-#> Avoid this message by assigning an ID: `gt(id = '')` or `gt_theme_538(quiet = TRUE)`
+  gt_theme_sdv() %>%
+  tab_options(table.width = px(850))
 ```
 
 | key | group | title | description | has_outrights |

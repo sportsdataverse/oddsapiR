@@ -148,8 +148,8 @@ packages supply the games, results and visuals to pair them with:
   [**`baseballr`**](https://billpetti.github.io/baseballr/) — schedules,
   scores and play-by-play to join odds onto.
 - [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) — team logos,
-  colors and `gt` tables for every SportsDataverse league. r-universe
-  only.
+  colors and `gt` tables for every SportsDataverse league
+  (`install.packages("sdvplotR")`).
 
 ## **The SportsDataverse**
 

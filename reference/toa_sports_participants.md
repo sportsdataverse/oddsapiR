@@ -55,8 +55,8 @@ Other The Odds API: Sports & Events:
 # \donttest{
    try(toa_sports_participants(sport_key = 'basketball_nba'))
 #> ── Sports Participants data from the-odds-api.com ──── oddsapiR 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:12:35 UTC
-#> ℹ Odds API quota: 3836646 used, 1163354 remaining (last call cost 1)
+#> ℹ Data updated: 2026-12-26 22:59:42 UTC
+#> ℹ Odds API quota: 4615500 used, 384500 remaining (last call cost 1)
 #> # A tibble: 32 × 3
 #>    sport_key      id                             full_name            
 #>    <chr>          <chr>                          <chr>                
