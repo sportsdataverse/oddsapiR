@@ -450,13 +450,18 @@ For cron-based scheduling (e.g. via `cronR` on Linux/macOS or Task Scheduler on 
 
 ## 7. Visualize — best lines table and line-movement chart
 
+The team logos and colors below come from [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`), another SportsDataverse package. It reads the full team names The Odds API returns, so nothing needs matching by hand.
+
 ### Best-lines summary table with `gt`
 
 ```{r gt_best_lines}
 best_lines_table <- best_h2h %>%
+  mutate(home_logo = home_team, side_logo = outcomes_name) %>%
   select(
+    home_logo,
     Game      = home_team,
     Opponent  = away_team,
+    side_logo,
     Side      = outcomes_name,
     Book      = bookmaker,
     `Best Price` = outcomes_price,
@@ -464,12 +469,15 @@ best_lines_table <- best_h2h %>%
   ) %>%
   mutate(`Fair Prob` = scales::percent(`Fair Prob`, accuracy = 0.1)) %>%
   gt() %>%
+  sdvplotR::gt_sdv_logos(columns = c(home_logo, side_logo), league = "nba", height = 24) %>%
+  cols_label(home_logo = "", side_logo = "") %>%
   tab_header(
     title    = "Best Available Moneyline (Decimal)",
     subtitle = paste("Pulled:", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"))
   ) %>%
   fmt_number(columns = `Best Price`, decimals = 2) %>%
-  cols_align("center", columns = c(`Best Price`, `Fair Prob`))
+  cols_align("center", columns = c(`Best Price`, `Fair Prob`)) %>%
+  sdvplotR::gt_theme_sdv()
 
 best_lines_table
 ```
@@ -477,13 +485,23 @@ best_lines_table
 ### Line-movement chart with `ggplot2`
 
 ```{r ggplot_line_movement}
+line_movement <- line_movement %>%
+  mutate(timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
+
 line_movement_chart <- line_movement %>%
-  mutate(timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")) %>%
   ggplot(aes(x = timestamp, y = outcomes_point,
              colour = outcomes_name, group = outcomes_name)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
-  scale_colour_brewer(palette = "Set1", name = "Side") +
+  # each side in its team's color, with its logo at the latest snapshot
+  sdvplotR::geom_sdv_logos(
+    # inherit.aes = FALSE: a logo that inherits `colour` is painted over with it
+    aes(x = timestamp, y = outcomes_point, team = outcomes_name), inherit.aes = FALSE,
+    data = slice_max(line_movement, timestamp, n = 1, by = outcomes_name),
+    league = "nba", width = 0.07
+  ) +
+  sdvplotR::scale_colour_sdv(league = "nba") +
+  scale_y_continuous(expand = expansion(mult = 0.12)) +
   scale_x_datetime(date_labels = "%b %d\n%H:%M", date_breaks = "12 hours") +
   labs(
     title    = "DraftKings Spread Line Movement",

@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
   fig.width=16,
   fig.height=8
 )
-library(gtExtras)
+library(sdvplotR)
 library(gt)
 library(knitr)
 library(dplyr)
@@ -38,11 +38,11 @@ if (!requireNamespace('pak', quietly = TRUE)){
   install.packages('pak')
 }
 pak::pak("sportsdataverse/oddsapiR", dependencies = TRUE, update = TRUE)
-pak::pak("jthomasmock/gtExtras", dependencies = TRUE, update = TRUE)
-pak::pak(c("dplyr", "knitr", "gt"))
+install.packages(c("dplyr", "knitr", "gt", "sdvplotR"))
 library(dplyr)
 library(knitr)
 library(gt)
+library(sdvplotR)
 ```
 
 
@@ -145,7 +145,8 @@ Most odds endpoints accept these three shared parameters:
 ```{r toa_sports_keys_table}
 oddsapiR::toa_sports_keys %>%
   gt() %>%
-  gtExtras::gt_theme_538(table.width = px(650))
+  gt_theme_sdv() %>%
+  tab_options(table.width = px(850))
 ```
 
 

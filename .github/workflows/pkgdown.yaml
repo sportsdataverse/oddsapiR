@@ -52,6 +52,7 @@ jobs:
             any::pkgdown
             any::dplyr
             any::gt
+            any::sdvplotR
             any::knitr
             any::pacman
             any::pak
@@ -65,7 +66,6 @@ jobs:
         run: |
           pak::pkg_install("hadley/emo")
           pak::pkg_install("r-lib/pkgapi")
-          pak::pkg_install("jthomasmock/gtExtras")
         shell: Rscript {0}
 
       - name: Deploy package
