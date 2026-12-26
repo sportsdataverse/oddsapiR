@@ -450,7 +450,7 @@ For cron-based scheduling (e.g. via `cronR` on Linux/macOS or Task Scheduler on 
 
 ## 7. Visualize — best lines table and line-movement chart
 
-The team logos and colors below come from [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`), another SportsDataverse package. It reads full team names, so nothing needs matching by hand. The one NBA name it does not take is "Los Angeles Clippers" (it knows them as "LA Clippers"), so the table code renames that for the logo columns if it comes up.
+The team logos and colors below come from [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`), another SportsDataverse package. It reads full team names, so nothing needs matching by hand. The one NBA name it does not take is "Los Angeles Clippers" (it knows them as "LA Clippers"), so the code below renames that if it comes up.
 
 ### Best-lines summary table with `gt`
 
@@ -487,7 +487,10 @@ best_lines_table
 
 ```{r ggplot_line_movement}
 line_movement <- line_movement %>%
-  mutate(timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
+  mutate(
+    timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+    outcomes_name = sub("^Los Angeles Clippers$", "LA Clippers", outcomes_name)
+  )
 
 line_movement_chart <- line_movement %>%
   ggplot(aes(x = timestamp, y = outcomes_point,
