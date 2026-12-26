@@ -146,7 +146,7 @@ Releases**](https://oddsapiR.sportsdataverse.org/news/index.html)
 `oddsapiR` returns odds keyed by team names and start times; these packages supply the games, results and visuals to pair them with:
 
 * [**`cfbfastR`**](https://cfbfastR.sportsdataverse.org/), [**`hoopR`**](https://hoopR.sportsdataverse.org/), [**`wehoop`**](https://wehoop.sportsdataverse.org/), [**`fastRhockey`**](https://fastRhockey.sportsdataverse.org/) and [**`baseballr`**](https://billpetti.github.io/baseballr/) — schedules, scores and play-by-play to join odds onto.
-* [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) — team logos, colors and `gt` tables for every SportsDataverse league. r-universe only.
+* [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) — team logos, colors and `gt` tables for every SportsDataverse league (`install.packages("sdvplotR")`).
 
 ## **The SportsDataverse**
 
